@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import './RegionFoodsPage.css'
 import './RegionFoodsPage.css'
+import API_BASE_URL from '../config/api'
 
 const API = API_BASE_URL
 const IMAGE_BASE = API_BASE_URL.replace(/\/api\/?$/, '') + '/'
