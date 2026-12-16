@@ -1,0 +1,137 @@
+
+.admin-container {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: #f5f7fa;
+  color: #263238;
+  font-family: Arial, sans-serif;
+}
+
+.admin-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.admin-heading {
+  margin-bottom: 28px;
+}
+
+.admin-heading h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: #183b35;
+}
+
+.admin-heading p {
+  color: #77838f;
+  margin: 0;
+}
+
+.admin-form {
+  padding: 35px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.admin-field {
+  margin-bottom: 22px;
+}
+
+.admin-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #34443f;
+}
+
+.admin-field input,
+.admin-field textarea,
+.admin-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dce3e0;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-field textarea {
+  resize: vertical;
+}
+
+.admin-field input:focus,
+.admin-field textarea:focus,
+.admin-field select:focus {
+  border-color: #23866b;
+  box-shadow: 0 0 0 3px rgba(35, 134, 107, 0.1);
+}
+
+.admin-field input[type="file"] {
+  padding: 12px;
+  background: #f8faf9;
+}
+
+.admin-field small {
+  display: block;
+  margin-top: 8px;
+  color: #84918b;
+}
+
+.admin-submit {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #23866b;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.admin-submit:hover {
+  background: #176b54;
+}
+
+.admin-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-message {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: #e8f5ee;
+  color: #207044;
+}
+
+.admin-error {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 25px 14px;
+  }
+
+  .admin-form {
+    padding: 22px 17px;
+  }
+
+  .admin-heading h1 {
+    font-size: 25px;
+  }
+}

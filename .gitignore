@@ -1,0 +1,28 @@
+# Gmail SMTP credentials
+backend/config/mail.php
+backend/config/.env
+
+# Node dependencies and build output
+node_modules/
+frontend/dist/
+dist/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+vendor/
+
+# Logs
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# PHP local configuration
+backend/config/*.local.php

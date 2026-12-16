@@ -1,0 +1,744 @@
+
+/* =====================================
+   FOODTRIP CHATBOT
+===================================== */
+
+.chatbot-widget {
+    position: fixed;
+    right: 32px;
+    bottom: 28px;
+    z-index: 999;
+    font-family: inherit;
+}
+
+/* =====================================
+   NÚT ROBOT
+===================================== */
+
+.chatbot-toggle {
+    width: 72px;
+    height: 72px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffad61, #ed7132);
+    color: #fff;
+    font-size: 35px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(190, 91, 37, 0.28);
+    transition: 0.25s;
+}
+
+.chatbot-toggle:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 10px 28px rgba(190, 91, 37, 0.38);
+}
+
+/* =====================================
+   POPUP - KHÓA CHIỀU CAO
+===================================== */
+
+.chatbot-popup {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 420px;
+    height: 590px;
+
+    max-height: calc(100dvh - 50px);
+
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+
+    box-shadow: 0 12px 45px rgba(31, 41, 55, 0.2);
+    border: 1px solid #eee8df;
+
+    display: flex;
+    flex-direction: column;
+
+    /* Không cho popup bị co giãn */
+    flex-shrink: 0;
+}
+
+/* =====================================
+   HEADER - CỐ ĐỊNH
+===================================== */
+
+.chatbot-header {
+    height: 105px;
+    min-height: 105px;
+    flex-shrink: 0;
+
+    padding: 18px 22px;
+
+    background: linear-gradient(120deg, #f58c43, #e96729);
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.chatbot-header-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chatbot-avatar {
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 39px;
+}
+
+.chatbot-header-info h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.chatbot-header-info span {
+    font-size: 13px;
+    opacity: 0.95;
+}
+
+.chatbot-close {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chatbot-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* =====================================
+   BODY - THANH CUỘN RIÊNG
+===================================== */
+
+.chatbot-body {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    padding: 24px 20px;
+
+    box-sizing: border-box;
+
+    background: #fdfbf8;
+
+    /* Quan trọng: cuộn bên trong, không kéo dài trang */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #e7b18b #fdf3e9;
+}
+
+/* Thanh cuộn Chrome, Edge */
+.chatbot-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatbot-body::-webkit-scrollbar-track {
+    background: #fdf3e9;
+    border-radius: 10px;
+}
+
+.chatbot-body::-webkit-scrollbar-thumb {
+    background: #e7b18b;
+    border-radius: 10px;
+}
+
+.chatbot-body::-webkit-scrollbar-thumb:hover {
+    background: #d98b59;
+}
+
+/* =====================================
+   MÀN HÌNH CHÀO
+===================================== */
+
+.chatbot-welcome {
+    text-align: center;
+    padding: 12px 5px;
+}
+
+.chatbot-welcome-icon {
+    width: 112px;
+    height: 112px;
+
+    border-radius: 50%;
+    background: #fff0df;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    font-size: 68px;
+    box-shadow: 0 5px 18px rgba(226, 137, 68, 0.1);
+}
+
+.chatbot-welcome h4 {
+    margin: 0 0 12px;
+    color: #263449;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.chatbot-welcome p {
+    color: #737d8a;
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0 auto 22px;
+    max-width: 320px;
+}
+
+/* =====================================
+   GỢI Ý
+===================================== */
+
+.chatbot-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 19px;
+    border-radius: 16px;
+
+    background: #fff1e3;
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+.chatbot-suggestions div {
+    position: relative;
+    padding-left: 27px;
+
+    color: #394354;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.chatbot-suggestions div::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+
+    color: #e97835;
+    font-size: 17px;
+}
+
+.chatbot-status {
+    display: inline-block;
+
+    padding: 11px 14px;
+    border-radius: 10px;
+
+    background: #fff5e9;
+    color: #bd7138;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   DANH SÁCH HỘI THOẠI
+===================================== */
+
+.chatbot-conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.chatbot-message-row {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.chatbot-user-message {
+    max-width: 85%;
+
+    padding: 12px 16px;
+    border-radius: 16px 16px 3px 16px;
+
+    background: #ed7935;
+    color: #fff;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.chatbot-ai-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.chatbot-ai-message-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    background: #fff0df;
+
+    font-size: 22px;
+}
+
+.chatbot-ai-message-content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px 14px;
+    border-radius: 4px 15px 15px 15px;
+
+    background: #fff;
+    border: 1px solid #eee8df;
+}
+
+.chatbot-ai-message-content strong {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #263449;
+    font-size: 13px;
+}
+
+.chatbot-ai-message-content p {
+    margin: 0;
+
+    color: #737d8a;
+    font-size: 12px;
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   INPUT - CỐ ĐỊNH PHÍA DƯỚI
+===================================== */
+
+.chatbot-input {
+    min-height: 78px;
+    height: 78px;
+    flex-shrink: 0;
+
+    padding: 14px 17px;
+    box-sizing: border-box;
+
+    border-top: 1px solid #eee8df;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #fff;
+}
+
+.chatbot-input input {
+    flex: 1;
+    min-width: 0;
+
+    height: 49px;
+    box-sizing: border-box;
+
+    border: 1px solid #e5e0d8;
+    border-radius: 12px;
+
+    padding: 0 15px;
+
+    outline: none;
+    font-size: 14px;
+}
+
+.chatbot-input input:focus {
+    border-color: #e99a55;
+}
+
+.chatbot-input button {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #ed7935;
+    color: #fff;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.chatbot-input button:hover:not(:disabled) {
+    background: #d96627;
+}
+
+.chatbot-input button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   FOOTER - CỐ ĐỊNH
+===================================== */
+
+.chatbot-footer {
+    height: 42px;
+    min-height: 42px;
+    flex-shrink: 0;
+
+    padding: 10px 15px;
+    box-sizing: border-box;
+
+    border-top: 1px solid #eee8df;
+    background: #fff;
+
+    text-align: center;
+}
+
+.chatbot-footer a {
+    color: #e97835;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.chatbot-footer a:hover {
+    color: #c95e24;
+    text-decoration: underline;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+    .chatbot-widget {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .chatbot-popup {
+        width: min(400px, calc(100vw - 40px));
+        height: min(570px, calc(100dvh - 40px));
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .chatbot-widget {
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .chatbot-popup {
+        position: fixed;
+
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+
+        width: auto;
+        height: min(570px, calc(100dvh - 20px));
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 18px;
+    }
+
+    .chatbot-header {
+        height: 82px;
+        min-height: 82px;
+        padding: 13px 15px;
+    }
+
+    .chatbot-header-info {
+        gap: 11px;
+    }
+
+    .chatbot-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        font-size: 31px;
+    }
+
+    .chatbot-header-info h3 {
+        font-size: 16px;
+    }
+
+    .chatbot-header-info span {
+        font-size: 11px;
+    }
+
+    .chatbot-body {
+        padding: 20px 15px;
+    }
+
+    .chatbot-welcome-icon {
+        width: 88px;
+        height: 88px;
+        font-size: 54px;
+        margin-bottom: 15px;
+    }
+
+    .chatbot-welcome h4 {
+        font-size: 19px;
+    }
+
+    .chatbot-welcome p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .chatbot-suggestions {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .chatbot-suggestions div {
+        font-size: 12px;
+    }
+
+    .chatbot-input {
+        height: 68px;
+        min-height: 68px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .chatbot-input input {
+        height: 44px;
+        padding: 0 11px;
+        font-size: 13px;
+    }
+
+    .chatbot-input button {
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+    }
+
+    .chatbot-footer {
+        height: 38px;
+        min-height: 38px;
+        padding: 9px;
+    }
+
+    .chatbot-user-message {
+        max-width: 90%;
+        font-size: 12px;
+    }
+
+    .chatbot-ai-message-content p {
+        font-size: 11px;
+    }
+
+    .chatbot-toggle {
+        width: 60px;
+        height: 60px;
+        font-size: 29px;
+    }
+}
+
+/* =====================================
+   MÀN HÌNH RẤT NHỎ
+===================================== */
+
+@media (max-width: 360px) {
+    .chatbot-popup {
+        left: 7px;
+        right: 7px;
+        bottom: 7px;
+
+        height: calc(100dvh - 14px);
+    }
+
+    .chatbot-body {
+        padding: 16px 12px;
+    }
+
+    .chatbot-welcome h4 {
+        font-size: 17px;
+    }
+
+    .chatbot-suggestions {
+        padding: 12px;
+    }
+}
+
+/* =====================================
+   FOODTRIP AI ROBOT
+===================================== */
+
+.foodtrip-ai-robot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ROBOT TRÊN HEADER */
+
+.chatbot-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.chatbot-avatar .foodtrip-ai-robot {
+    width: 44px;
+    height: 44px;
+}
+
+/* ROBOT CHÀO MỪNG */
+
+.chatbot-welcome-icon {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff4e8;
+    border-radius: 50%;
+}
+
+.chatbot-welcome-icon .foodtrip-ai-robot {
+    width: 105px;
+    height: 105px;
+}
+
+/* ROBOT BÊN CẠNH TIN NHẮN */
+
+.chatbot-ai-message-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff4e8;
+    border-radius: 50%;
+}
+
+.chatbot-ai-message-avatar .foodtrip-ai-robot {
+    width: 36px;
+    height: 36px;
+}
+
+/* ROBOT NÚT CHATBOT NỔI */
+
+.chatbot-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 5px;
+    background: #ffffff;
+}
+
+.chatbot-toggle-robot {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.chatbot-toggle:hover .chatbot-toggle-robot {
+    transform: scale(1.1);
+}
+
+/* TRẠNG THÁI ONLINE */
+
+.chatbot-online-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    background: #36b878;
+    border-radius: 50%;
+}
+
+/* NHÃN CHÀO MỪNG */
+
+.chatbot-welcome-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #f07850;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+/* HIỆU ỨNG ĐANG TRẢ LỜI */
+
+.chatbot-typing {
+    animation: chatbotTyping 1.2s ease-in-out infinite;
+}
+
+@keyframes chatbotTyping {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}

@@ -1,0 +1,54 @@
+
+.admin-header {
+    min-height: 100px;
+    padding: 20px 35px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E9EDF2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.admin-header-title h1 {
+    font-size: 23px;
+    color: #17243A;
+    margin: 0 0 7px;
+}
+
+.admin-header-title p {
+    font-size: 13px;
+    color: #7B8798;
+    margin: 0;
+}
+
+.admin-header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #FFF0E9;
+    color: #E96D45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 17px;
+}
+
+.admin-header-user strong {
+    display: block;
+    font-size: 13px;
+    color: #17243A;
+    margin-bottom: 4px;
+}
+
+.admin-header-user span {
+    font-size: 11px;
+    color: #8994A4;
+}

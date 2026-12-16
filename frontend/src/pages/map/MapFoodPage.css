@@ -1,0 +1,1111 @@
+
+/* ========================================
+   FOODTRIP - MAP FOOD PAGE
+======================================== */
+
+.map-food-page {
+    min-height: 100vh;
+    padding-bottom: 70px;
+    background: #FFF8F0;
+    color: #263653;
+    box-sizing: border-box;
+}
+
+.map-food-page *,
+.map-food-page *::before,
+.map-food-page *::after {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.map-food-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 24px 45px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(240, 120, 80, 0.13), transparent 28%),
+        linear-gradient(120deg, #FFF4E8, #FFF9F3);
+}
+
+.map-food-heading {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.map-food-heading-content {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.map-food-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #D97550;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.map-food-heading h1 {
+    margin: 0 0 12px;
+    color: #263653;
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+}
+
+.map-food-heading p {
+    max-width: 650px;
+    margin: 0;
+    color: #77808D;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.map-food-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-right: 5%;
+    border-radius: 24px;
+    background: #FFF0E9;
+    font-size: 34px;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.map-food-layout {
+    display: grid;
+    grid-template-columns: 370px minmax(0, 1fr);
+    gap: 20px;
+    width: calc(100% - 48px);
+    max-width: 1440px;
+    height: 680px;
+    margin: 30px auto 0;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.map-food-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #F0E6DC;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(38, 54, 83, 0.06);
+}
+
+/* SEARCH */
+
+.map-food-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    margin: 20px 20px 0;
+    padding: 0 13px;
+    background: #FAF8F5;
+    border: 1px solid #EEE7DF;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.map-food-search > span {
+    color: #C77D50;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.map-food-search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #263653;
+    font-size: 13px;
+}
+
+.map-food-search input::placeholder {
+    color: #A3A7AE;
+}
+
+.map-food-search button {
+    border: none;
+    background: transparent;
+    color: #9299A2;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ========================================
+   FILTER SECTIONS
+======================================== */
+
+.map-food-filter-section {
+    padding: 20px 20px 0;
+}
+
+.map-food-filter-section h3,
+.map-food-type-filter h3 {
+    margin: 0 0 12px;
+    color: #263653;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+/* REGION FILTER */
+
+.map-food-region-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.map-food-region-list button {
+    padding: 8px 11px;
+    border: 1px solid #EEE5DC;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #747D89;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.map-food-region-list button:hover,
+.map-food-region-list button.active {
+    border-color: #F07850;
+    background: #FFF0E9;
+    color: #D86E49;
+}
+
+/* PROVINCE FILTER */
+
+.map-food-province-section {
+    margin-top: 18px;
+    padding: 18px 20px 0;
+    border-top: 1px solid #EEE7DF;
+}
+
+.map-food-province-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.map-food-province-heading h3 {
+    margin: 0;
+    color: #263653;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.map-food-province-heading button {
+    border: none;
+    background: transparent;
+    color: #E87950;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.map-food-province-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.map-food-province-list button {
+    padding: 8px 12px;
+    border: 1px solid #EEE3D8;
+    border-radius: 20px;
+    background: #FFFFFF;
+    color: #526071;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.map-food-province-list button:hover {
+    border-color: #F07850;
+    color: #E66E47;
+    background: #FFF7F2;
+}
+
+.map-food-province-list button.active {
+    border-color: #F07850;
+    background: #F07850;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+/* FOOD / RESTAURANT FILTER */
+
+.map-food-type-filter {
+    padding: 20px 20px 8px;
+}
+
+.map-food-type-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.map-food-type-list button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #E8E4DE;
+    border-radius: 30px;
+    background: #FFFFFF;
+    color: #68717D;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.map-food-type-list button:hover {
+    border-color: #F07850;
+    color: #F07850;
+}
+
+.map-food-type-list button.active {
+    border-color: #F07850;
+    background: #FFF0E9;
+    color: #DF704B;
+}
+
+.food-type-dot,
+.restaurant-type-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.food-type-dot {
+    background: #F07850;
+}
+
+.restaurant-type-dot {
+    background: #E05252;
+}
+
+/* ========================================
+   RESULTS HEADING
+======================================== */
+
+.map-food-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 15px 20px 13px;
+    border-bottom: 1px solid #F1ECE6;
+    flex-shrink: 0;
+}
+
+.map-food-results-heading > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.map-food-results-heading h3 {
+    margin: 0;
+    color: #263653;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.map-food-results-heading span {
+    color: #A0A4AA;
+    font-size: 11px;
+}
+
+/* ========================================
+   LOCATION LIST
+======================================== */
+
+.map-food-location-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 5px 12px;
+}
+
+.map-food-location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 14px 9px;
+    border: none;
+    border-bottom: 1px solid #F3EEE9;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.map-food-location-item:hover,
+.map-food-location-item.selected {
+    background: #FFF5EF;
+}
+
+.map-food-location-pin {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.map-food-location-pin.food {
+    background: #FFF0E9;
+    color: #F07850;
+}
+
+.map-food-location-pin.restaurant {
+    background: #FFF0F0;
+    color: #E05252;
+}
+
+.map-food-location-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.map-food-location-info strong {
+    color: #263653;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.map-food-location-info small {
+    color: #D17A55;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.map-food-location-info > span {
+    color: #858C96;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.map-food-location-info em {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 7px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #FFF0E9;
+    color: #DF704B;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+.map-food-location-item:has(.map-food-location-pin.restaurant)
+.map-food-location-info em {
+    background: #FFF0F0;
+    color: #D74747;
+}
+
+.map-food-location-arrow {
+    color: #B3B7BD;
+    font-size: 21px;
+}
+
+/* EMPTY STATE */
+
+.map-food-empty {
+    padding: 35px 10px;
+    color: #969DA6;
+    text-align: center;
+}
+
+.map-food-empty > span {
+    font-size: 28px;
+}
+
+.map-food-empty p {
+    font-size: 12px;
+}
+
+/* ========================================
+   LOADING
+======================================== */
+
+.map-food-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 35px 10px;
+    color: #9299A2;
+    font-size: 12px;
+}
+
+.map-food-loading p {
+    margin: 0;
+}
+
+.map-food-loading-spinner {
+    width: 23px;
+    height: 23px;
+    border: 3px solid #F3E4DA;
+    border-top-color: #F07850;
+    border-radius: 50%;
+    animation: mapFoodSpin 0.8s linear infinite;
+}
+
+@keyframes mapFoodSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   SIDEBAR NOTE
+======================================== */
+
+.map-food-sidebar-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 12px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #F8F5F0;
+    flex-shrink: 0;
+}
+
+.map-food-sidebar-note > span {
+    color: #C77D50;
+    font-size: 15px;
+}
+
+.map-food-sidebar-note p {
+    margin: 0;
+    color: #858B94;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   MAP WRAPPER
+======================================== */
+
+.map-food-map-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #E9E2D9;
+    border-radius: 18px;
+    background: #E8EDE9;
+    box-shadow: 0 8px 30px rgba(38, 54, 83, 0.06);
+}
+
+/* MAP TOPBAR */
+
+.map-food-map-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 17px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #EEE8E1;
+    flex-shrink: 0;
+}
+
+.map-food-map-topbar > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.map-food-map-topbar strong {
+    color: #34435B;
+    font-size: 12px;
+}
+
+.map-food-map-topbar > span {
+    color: #9299A2;
+    font-size: 11px;
+}
+
+.map-food-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #58A879;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   LEAFLET MAP
+======================================== */
+
+.map-food-map {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    z-index: 1;
+}
+
+/* ========================================
+   CUSTOM MAP MARKERS
+======================================== */
+
+.map-food-map-wrapper .food-map-marker-wrapper {
+    border: none;
+    background: transparent;
+}
+
+.map-food-map-wrapper .food-map-marker,
+.map-food-map-wrapper .restaurant-map-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 3px solid #FFFFFF;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 10px rgba(38, 54, 83, 0.3);
+    color: #FFFFFF;
+    transition: box-shadow 0.2s ease;
+}
+
+.map-food-map-wrapper .food-map-marker {
+    background: #F07850;
+    font-size: 11px;
+}
+
+.map-food-map-wrapper .restaurant-map-marker {
+    background: #E05252;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.map-food-map-wrapper .food-map-marker span,
+.map-food-map-wrapper .restaurant-map-marker span {
+    transform: rotate(45deg);
+}
+
+.map-food-map-wrapper .restaurant-map-marker.selected {
+    background: #C93636;
+    box-shadow: 0 4px 15px rgba(224, 82, 82, 0.45);
+    transform: rotate(-45deg) scale(1.12);
+}
+
+.map-food-map-wrapper .food-map-marker.selected {
+    background: #DF6842;
+    box-shadow: 0 4px 15px rgba(240, 120, 80, 0.45);
+    transform: rotate(-45deg) scale(1.12);
+}
+
+/* ========================================
+   LEAFLET POPUP
+======================================== */
+
+/* Chỉ tác động popup thuộc bản đồ FoodTrip */
+.map-food-map-wrapper .leaflet-popup {
+    margin-bottom: 18px;
+}
+
+.map-food-map-wrapper .leaflet-popup-content-wrapper {
+    width: 260px;
+    max-width: 260px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 8px 28px rgba(38, 54, 83, 0.18);
+}
+
+.map-food-map-wrapper .leaflet-popup-content {
+    width: 240px !important;
+    max-width: 240px !important;
+    min-width: 0;
+    margin: 10px !important;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.map-food-map-wrapper .leaflet-popup-tip {
+    background: #FFFFFF;
+    box-shadow: none;
+}
+
+.map-food-map-wrapper .leaflet-popup-close-button {
+    z-index: 10;
+    color: #263653 !important;
+}
+
+/* ========================================
+   POPUP CONTENT
+======================================== */
+
+.map-food-map-wrapper .map-food-popup {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    max-width: 240px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.map-food-map-wrapper .map-food-popup h3 {
+    margin: 0;
+    color: #263653;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.map-food-map-wrapper .map-food-popup p {
+    margin: 0;
+    color: #737C88;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.map-food-map-wrapper .map-food-popup-type {
+    align-self: flex-start;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #FFF0E9;
+    color: #DF704B;
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.map-food-map-wrapper .restaurant-popup .map-food-popup-type {
+    background: #FFF0F0;
+    color: #D74747;
+}
+
+.map-food-map-wrapper .map-food-popup-region {
+    display: block;
+    margin-top: 2px;
+    color: #A0A4AA;
+    font-size: 10px;
+}
+
+.map-food-map-wrapper .map-food-popup-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    overflow-wrap: anywhere;
+    color: #747E8B;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.map-food-map-wrapper .map-food-popup-dot {
+    flex-shrink: 0;
+    color: #E05252;
+    font-size: 9px;
+}
+
+.map-food-map-wrapper .food-popup .map-food-popup-dot {
+    color: #F07850;
+}
+
+.map-food-map-wrapper .map-food-popup-description {
+    overflow-wrap: anywhere;
+    color: #858C96;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+/* POPUP IMAGE */
+
+.map-food-map-wrapper .map-food-popup-image {
+    display: block;
+    width: 100%;
+    height: 118px;
+    margin: 0 0 3px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #F5EEE7;
+}
+
+/* ========================================
+   DISHES IN RESTAURANT POPUP
+======================================== */
+
+.map-food-map-wrapper .map-food-popup-dishes {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid #F0ECE7;
+}
+
+.map-food-map-wrapper .map-food-popup-dishes > strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #263653;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.map-food-map-wrapper .map-food-popup-dish-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.map-food-map-wrapper .map-food-popup-dish-list a,
+.map-food-map-wrapper .map-food-popup-dish-list span {
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 8px;
+    overflow-wrap: anywhere;
+    border-radius: 20px;
+    background: #FFF0E9;
+    color: #D97550;
+    font-size: 10px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.map-food-map-wrapper .map-food-popup-dish-list a:hover {
+    background: #F07850;
+    color: #FFFFFF;
+}
+
+.map-food-map-wrapper .map-food-popup-dish-list small {
+    color: #929292;
+    font-size: 10px;
+}
+
+/* ========================================
+   GOOGLE MAPS LINK
+======================================== */
+
+.map-food-map-wrapper .map-food-popup-google-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 8px;
+    background: #42658C;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.map-food-map-wrapper .map-food-popup-google-link:hover {
+    background: #304F73;
+    color: #FFFFFF;
+}
+
+.map-food-map-wrapper .map-food-popup-google-link span {
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+/* ========================================
+   FOOD DETAIL BUTTON
+======================================== */
+
+.map-food-map-wrapper .map-food-detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 9px;
+    background: #F07850;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.map-food-map-wrapper .map-food-detail-button:hover {
+    background: #DF6842;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.map-food-map-wrapper .map-food-detail-button span {
+    color: #FFFFFF;
+    font-size: 16px;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.map-food-location-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.map-food-location-list::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #E5D8CB;
+}
+
+.map-food-location-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+    .map-food-layout {
+        grid-template-columns: 320px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .map-food-layout {
+        grid-template-columns: 300px minmax(0, 1fr);
+        height: 620px;
+    }
+
+    .map-food-header {
+        padding: 42px 24px 35px;
+    }
+}
+
+@media (max-width: 680px) {
+    .map-food-header {
+        padding: 38px 20px 30px;
+    }
+
+    .map-food-header-icon {
+        display: none;
+    }
+
+    .map-food-layout {
+        display: flex;
+        flex-direction: column;
+        width: calc(100% - 28px);
+        height: auto;
+        margin-top: 18px;
+    }
+
+    .map-food-sidebar {
+        max-height: 520px;
+        min-height: 420px;
+    }
+
+    .map-food-map-wrapper {
+        height: 480px;
+        min-height: 480px;
+    }
+
+    .map-food-heading h1 {
+        font-size: 30px;
+    }
+
+    .map-food-heading p {
+        font-size: 13px;
+    }
+
+    .map-food-map-wrapper .leaflet-popup-content-wrapper {
+        width: 245px;
+        max-width: 245px;
+    }
+
+    .map-food-map-wrapper .leaflet-popup-content {
+        width: 225px !important;
+        max-width: 225px !important;
+    }
+
+    .map-food-map-wrapper .map-food-popup {
+        max-width: 225px;
+    }
+}
+
+/* ========================================
+   LINKED RESTAURANTS IN FOOD POPUP
+======================================== */
+
+.map-food-linked-restaurants {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eee5dc;
+}
+
+.map-food-linked-restaurants > strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #263653;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.map-food-linked-restaurant {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid #f1ece6;
+}
+
+.map-food-linked-restaurant-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.map-food-linked-restaurant-info strong {
+    color: #263653;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.map-food-linked-restaurant-info small {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.map-food-restaurant-locate-button {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: #e7f5ec;
+    color: #23864d;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.map-food-restaurant-locate-button span {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.map-food-restaurant-locate-button:hover:not(:disabled) {
+    background: #23864d;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.map-food-restaurant-locate-button:disabled {
+    background: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* ========================================
+   RESTAURANT MARKER - GREEN
+======================================== */
+
+.restaurant-map-marker {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #269653;
+    color: #fff;
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.restaurant-map-marker span {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    transform: rotate(45deg);
+}
+
+.restaurant-map-marker.selected {
+    background: #176b39;
+    box-shadow: 0 0 0 5px rgba(38, 150, 83, 0.2);
+}
+
+/* ========================================
+   RESTAURANT DETAIL BUTTON
+======================================== */
+
+.restaurant-popup .map-food-detail-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #269653;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.restaurant-popup .map-food-detail-button:hover {
+    background: #197640;
+}
